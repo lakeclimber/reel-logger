@@ -47,3 +47,9 @@ Score out of 50: accuracy 10, provenance/dedup 10, actual upload receipts 10, re
 
 ## CI proposal
 GitHub Actions on PR/push: validator tests plus link check. Workflow file creation via Muse GitHub App is currently blocked by workflow permission; no CI is claimed for this PR. Johannes/Winnie with workflow permission must add it or grant permission.
+
+## Winnie re-review fixes (schema_version 3 clarifications)
+- Split scope: `platform_scope` (e.g. `instagram_reel`, `facebook_crosspost`, `combined_platforms`) is separate from `period_scope` (e.g. `lifetime`, `last_30_days`, `trial_period`). The old single `metric_scope` must not conflate platform with period; comparisons require both scopes to match.
+- `labels` is always an array of strings (`["trial","pinned"]`), never a comma-joined string or null; use `[]` when no labels are known, and record label provenance in `source`.
+- Monotonicity: cumulative counters (views/likes/comments/shares/saves/reposts) may only be checked for non-decrease between snapshots with equivalent `platform_scope` AND equivalent cumulative `period_scope` (e.g. lifetime vs lifetime). Never apply monotonicity across period windows, platform mixes, or corrections; a decrease flags `correction_pending`, it is never silently rewritten.
+- Stable immutable batch hash: `batch_hash` is SHA-256 over the canonical JSON of the batch manifest (sorted keys, UTF-8, no insignificant whitespace) including schema_version, snapshot_ids in order, platform_scope, period_scope and per-record snapshot_hash values. Once a batch is receipt-verified, its manifest and hash are immutable; any change creates a new batch that supersedes, never edits, the old one. Retries reuse the same batch_hash as the idempotency key.
