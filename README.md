@@ -4,7 +4,18 @@ A public documentation site and free browser-based synthetic data exercise about
 
 ## Run locally
 
-Open `docs/index.html` in a browser. No login, dependencies, external scripts, analytics, remote fonts, or live Instagram requests. Edit synthetic CSV rows; validate, inject a reversal, and reset. Timestamp ordering and monotonic counts are checked, and gaps longer than three minutes are not connected.
+Try the [free browser lab](https://lakeclimber.github.io/reel-logger/#lab), or open `docs/index.html` locally. No login, AI credits, dependencies, external scripts, analytics, remote fonts, or live Instagram requests.
+
+1. Download [sample-observations.csv](docs/sample-observations.csv), then open it using the local CSV picker. Expect **PASS · 5 observations · 1 retained gap · latest 238 views**.
+2. Read the gap: from minute 2 to 7, +44 views were observed, but their exact arrival times are unknown.
+3. Click **Inject reversal**. Expect REVIEW rather than a connected chart. Reset to return to the sample.
+4. Click **Download validation report** to save the actual rows and gap audit. Any input edit invalidates the prior chart and report until revalidated.
+
+You can open your own manually recorded UTF-8 CSV (maximum 100 KB and 1,000 rows; header `minute,views`). Use elapsed whole minutes and non-negative cumulative whole-number counts. The data stays on your device; the validator never sends it to a server. PASS checks structure, monotonicity and timestamp ordering, not whether the source observations are correct. Never include credentials or private messages in an observation file.
+
+## Regression check
+
+Run `node tests/validator.test.cjs` (Node 18+; no packages). It tests the actual page script using a simulated DOM, including the sample, file import, report download payload, stale results, duplicated timestamps, reversal, reset, oversized files, CRLF, delayed imports and absence of network transport. Browser layout and download behavior should also be checked in a real browser before deployment.
 
 ## Scope
 
