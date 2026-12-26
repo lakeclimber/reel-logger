@@ -2,6 +2,10 @@
 
 A public documentation site and free browser-based synthetic data exercise about cumulative-count time series. Built around the public Reel Logger project by Johannes Wong.
 
+## Creator dashboard: Reel Observatory
+
+[**Explore Reel Observatory**](https://lakeclimber.github.io/reel-logger/observatory.html) — an interactive, popularity-ranked Reel dashboard showing my approved dated Reel counts (views, likes and shares), clickable Reel cloud, sortable cards and a logarithmic chart. Import full Insights locally in browser memory, without uploading them. Trial links may have limited availability. No live Meta API or comment feed is connected.
+
 ## Run locally
 
 Try the [free browser lab](https://lakeclimber.github.io/reel-logger/#lab), or open `docs/index.html` locally. No login, AI credits, dependencies, external scripts, analytics, remote fonts, or live Instagram requests.
@@ -19,7 +23,7 @@ Run `node tests/validator.test.cjs` (Node 18+; no packages). It tests the actual
 
 ## Scope
 
-This is not the production collector. It contains no private code, browser sessions, credentials, API tokens, current account data, or real row-level datasets. The historical aggregate chart and isolated dashboard image are publicly published evidence, not a live counter.
+This is not the production collector. It contains no private production code, browser sessions, credentials, API tokens or private audience Insights. The Observatory includes a limited, owner-approved dated public Reel snapshot; the CSV lesson uses synthetic data. The historical aggregate chart and isolated dashboard image are publicly published evidence, not a live counter.
 
 ## Publish
 
